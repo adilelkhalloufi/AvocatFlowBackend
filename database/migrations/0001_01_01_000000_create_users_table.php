@@ -33,9 +33,7 @@ return new class() extends Migration
             
             $table->string('profil')->nullable();
 
-            $table->foreignId('specialitie_id')
-                ->nullable()
-                ->constrained('specialities');
+ 
 
             $table->timestamp('email_verified_at')->nullable();
             $table->string('code_verify')->nullable();

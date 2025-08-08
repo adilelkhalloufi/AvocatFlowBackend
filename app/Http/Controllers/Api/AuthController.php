@@ -35,21 +35,11 @@ class AuthController extends Controller
 
         $user = Auth::user();
         $token = $user->createToken('API Token')->plainTextToken;
-
         return response()->json([
-            'success' => true,
-            'message' => 'Login successful',
-            'data' => [
-                'user' => [
-                    'id' => $user->id,
-                    'name' => $user->full_name,
-                    'email' => $user->email,
-                    'role' => $user->role_label,
-                    'profil' => $user->profil,
-                ],
-                'token' => $token,
-            ],
+            'user' => $user,
+             'token' => $token,
         ]);
+     
     }
 
     public function register(Request $request)
